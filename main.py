@@ -111,3 +111,740 @@ class NazilaMenuLinkedList:
 
         if menu is not None:
             menu.stok = menu.stok + jumlah
+
+    # Membalik urutan Linked List secara manual
+    def nazila_reverse_list(self):
+        sebelumnya = None
+        sekarang = self.head
+
+        while sekarang is not None:
+            berikutnya = sekarang.next
+
+            sekarang.next = sebelumnya
+
+            sebelumnya = sekarang
+            sekarang = berikutnya
+
+        self.head = sebelumnya
+
+        print("Urutan katalog berhasil dibalik.")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ============================================================
+# PROGRAM UTAMA - INTEGRASI SELURUH MODUL
+# ============================================================
+
+def program_utama():
+
+    # Membuat objek struktur data
+    katalog = NazilaMenuLinkedList()
+
+
+    # Inisialisasi data master menu dari dosen
+    katalog.nazila_tambah_menu(
+        104, "Kopi Susu Gula Aren", "Minuman", 15000, 10
+    )
+
+    katalog.nazila_tambah_menu(
+        102, "Es Teh Tarik", "Minuman", 12000, 8
+    )
+
+    katalog.nazila_tambah_menu(
+        107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5
+    )
+
+    katalog.nazila_tambah_menu(
+        101, "Jalangkote (isi 3)", "Makanan", 10000, 12
+    )
+
+    keranjang = []
+
+    while True:
+
+        print("\n========================================")
+        print("           WARKOP WALIKOTA")
+        print("       SISTEM KASIR DAN DAPUR")
+        print("========================================")
+
+        print("1. Tampilkan Katalog Menu")
+        print("2. Tambah Item ke Pesanan")
+        print("3. Undo Item Pesanan")
+        print("4. Lihat Keranjang")
+        print("5. Kirim Pesanan ke Antrean Dapur")
+        print("6. Lihat Antrean Dapur")
+        print("7. Proses Pesanan Dapur")
+        print("8. Lihat Riwayat Struk")
+        print("9. Urutkan Menu (Quick Sort)")
+        print("10. Balik Urutan Katalog")
+        print("11. Tutup Kasir dan Buat Laporan")
+        print("0. Keluar")
+
+        pilihan = input("\nPilih menu: ")
+
+        # ==========================================
+        # 1. TAMPILKAN KATALOG
+        # ==========================================
+
+        if pilihan == "1":
+
+            katalog.nazila_tampilkan_menu()
+
+        # ==========================================
+        # 2. TAMBAH ITEM PESANAN
+        # ==========================================
+
+        elif pilihan == "2":
+
+            katalog.nazila_tampilkan_menu()
+
+            try:
+
+                kode = int(input("\nMasukkan kode menu: "))
+                jumlah = int(input("Masukkan jumlah: "))
+
+                if jumlah <= 0:
+                    print("Jumlah harus lebih dari nol.")
+
+                else:
+
+                    menu = katalog.nazila_cari_menu(kode)
+
+                    if menu is None:
+
+                        print("Menu tidak ditemukan.")
+
+                    elif menu.stok < jumlah:
+
+                        print("Stok tidak mencukupi.")
+
+                    else:
+
+                        berhasil = katalog.nazila_kurangi_stok(
+                            kode, jumlah
+                        )
+
+                        if berhasil:
+
+                            item = [
+                                kode,
+                                menu.nama,
+                                jumlah,
+                                menu.harga,
+                                menu.harga * jumlah
+                            ]
+
+                            keranjang.append(item)
+
+                            print("Item berhasil ditambahkan.")
+                            print("Subtotal: Rp", item[4])
+
+            except ValueError:
+
+                print("Input harus berupa angka.")
+
+        # ==========================================
+        # 4. LIHAT KERANJANG
+        # ==========================================
+
+        elif pilihan == "4":
+
+            print("\n========== KERANJANG ==========")
+
+            if len(keranjang) == 0:
+
+                print("Keranjang kosong.")
+
+            else:
+
+                total = 0
+
+                for item in keranjang:
+
+                    print("----------------------------")
+                    print("Nama   :", item[1])
+                    print("Jumlah :", item[2])
+                    print("Harga  : Rp", item[3])
+                    print("Subtotal: Rp", item[4])
+
+                    total = total + item[4]
+
+                print("----------------------------")
+                print("TOTAL: Rp", total)
+
+        # ==========================================
+        # 0. KELUAR
+        # ==========================================
+
+        elif pilihan == "0":
+
+            print("Terima kasih telah menggunakan Warkop Walikota.")
+
+            break
+
+        else:
+
+            print("Pilihan tidak valid.")
+
+
+# ============================================================
+# MENJALANKAN PROGRAM
+# ============================================================
+
+if __name__ == "__main__":
+
+    program_utama()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
