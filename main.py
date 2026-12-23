@@ -191,6 +191,79 @@ class NazilaUndoStack:
 
 
 
+# MODUL 2 - HIKMA RAMADHANI
+
+class HikmaOrder:
+    def __init__(self, nomor, items, total, prioritas):
+        self.nomor = nomor
+        self.items = items
+        self.total = total
+        self.prioritas = prioritas
+
+class HikmaQueueNode:
+    def __init__(self, order):
+        self.order = order
+        self.next = None
+
+class HikmaPriorityQueue:
+
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def hikma_enqueue(self, order):
+        node_baru = HikmaQueueNode(order)
+
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            self.tail.next = node_baru
+            self.tail = node_baru
+
+        print("Pesanan berhasil masuk antrean dapur.")
+
+    def hikma_dequeue(self):
+        if self.head is None:
+            return None
+
+        order = self.head.order
+        self.head = self.head.next
+
+        if self.head is None:
+            self.tail = None
+
+        return order
+
+    def hikma_peek(self):
+        if self.head is None:
+            return None
+
+        return self.head.order
+
+    def hikma_tampilkan_antrean(self):
+        print("\n========== ANTREAN DAPUR ==========")
+
+        bantu = self.head
+
+        if bantu is None:
+            print("Belum ada antrean.")
+            return
+
+        while bantu is not None:
+            order = bantu.order
+
+            print("----------------------------------")
+            print("Nomor Pesanan :", order.nomor)
+            print("Total         : Rp", order.total)
+
+            bantu = bantu.next
+
+
+
+
+
+
 
 
 
@@ -558,6 +631,10 @@ def program_utama():
 
     undo_stack = NazilaUndoStack()
 
+    antrean = HikmaPriorityQueue()
+
+    nomor_pesanan = 1
+
 
 
 
@@ -660,6 +737,7 @@ def program_utama():
 
                             keranjang.append(item)
 
+
                             undo_stack.nazila_push(item)
 
                             print("Item berhasil ditambahkan.")
@@ -742,6 +820,76 @@ def program_utama():
 
                 print("----------------------------")
                 print("TOTAL: Rp", total)
+
+
+        # ==========================================
+        # 5. KIRIM PESANAN KE DAPUR
+        # ==========================================
+
+        elif pilihan == "5":
+
+
+
+            if len(keranjang) == 0:
+                print("Keranjang masih kosong.")
+
+            else:
+                total = 0
+
+                for item in keranjang:
+                    total = total + item[4]
+
+                items_pesanan = []
+
+                for item in keranjang:
+                    items_pesanan.append(item)
+
+                order = HikmaOrder(
+                    nomor_pesanan,
+                    items_pesanan,
+                    total,
+                    False
+                )
+
+                antrean.hikma_enqueue(order)
+
+                print("Nomor pesanan:", nomor_pesanan)
+                print("Total pembayaran: Rp", total)
+
+                nomor_pesanan = nomor_pesanan + 1
+
+                keranjang = []
+                undo_stack = NazilaUndoStack()
+
+
+        # ==========================================
+        # 6. LIHAT ANTREAN
+        # ==========================================
+
+        elif pilihan == "6":
+
+            antrean.hikma_tampilkan_antrean()
+
+        # ==========================================
+        # 7. PROSES PESANAN DAPUR
+        # ==========================================
+
+        elif pilihan == "7":
+
+            order = antrean.hikma_dequeue()
+
+            if order is None:
+                print("Tidak ada pesanan dalam antrean.")
+
+            else:
+                print("\n========== PESANAN DIPROSES ==========")
+                print("Nomor Pesanan:", order.nomor)
+
+                for item in order.items:
+                    print(item[1], "x", item[2])
+
+                print("Total: Rp", order.total)
+                print("Pesanan selesai diproses.")
 
         
         
