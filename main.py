@@ -556,7 +556,7 @@ def program_utama():
     # Membuat objek struktur data
     katalog = NazilaMenuLinkedList()
 
-
+    undo_stack = NazilaUndoStack()
 
 
 
@@ -660,7 +660,7 @@ def program_utama():
 
                             keranjang.append(item)
 
-
+                            undo_stack.nazila_push(item)
 
                             print("Item berhasil ditambahkan.")
                             print("Subtotal: Rp", item[4])
@@ -669,7 +669,29 @@ def program_utama():
 
                 print("Input harus berupa angka.")
 
-        
+     # ==========================================
+        # 3. UNDO ITEM
+        # ==========================================
+
+        elif pilihan == "3":
+
+            item = undo_stack.nazila_pop()
+
+            if item is None:
+
+                print("Tidak ada item yang bisa di-undo.")
+
+            else:
+
+                del keranjang[len(keranjang) - 1]
+
+                katalog.nazila_tambah_stok(
+                    item[0], item[2]
+                )
+
+                print("Item berhasil dibatalkan:")
+                print(item[1])
+   
         
         
         
