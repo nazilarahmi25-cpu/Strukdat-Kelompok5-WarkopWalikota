@@ -205,23 +205,44 @@ class HikmaQueueNode:
         self.order = order
         self.next = None
 
+
 class HikmaPriorityQueue:
 
     def __init__(self):
         self.head = None
         self.tail = None
+        self.jumlah_pesanan = 0
 
     def hikma_enqueue(self, order):
         node_baru = HikmaQueueNode(order)
 
-        if self.head is None:
-            self.head = node_baru
-            self.tail = node_baru
-        else:
-            self.tail.next = node_baru
-            self.tail = node_baru
+        self.jumlah_pesanan += 1
 
-        print("Pesanan berhasil masuk antrean dapur.")
+        # Setiap pesanan ketiga mendapatkan prioritas
+        if self.jumlah_pesanan % 3 == 0:
+            order.prioritas = True
+
+            if self.head is None:
+                self.head = node_baru
+                self.tail = node_baru
+            else:
+                node_baru.next = self.head
+                self.head = node_baru
+
+            print("Pesanan ke-", self.jumlah_pesanan,
+                  "mendapatkan PRIORITAS!")
+
+        else:
+            order.prioritas = False
+
+            if self.head is None:
+                self.head = node_baru
+                self.tail = node_baru
+            else:
+                self.tail.next = node_baru
+                self.tail = node_baru
+
+            print("Pesanan berhasil masuk antrean dapur.")
 
     def hikma_dequeue(self):
         if self.head is None:
@@ -257,15 +278,12 @@ class HikmaPriorityQueue:
             print("Nomor Pesanan :", order.nomor)
             print("Total         : Rp", order.total)
 
+            if order.prioritas:
+                print("Status        : PRIORITAS")
+            else:
+                print("Status        : Reguler")
+
             bantu = bantu.next
-
-
-
-
-
-
-
-
 
 
 
