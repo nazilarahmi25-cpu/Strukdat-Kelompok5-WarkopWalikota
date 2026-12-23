@@ -287,6 +287,79 @@ class HikmaPriorityQueue:
 
 
 
+# ============================================================
+# MODUL 3B - HIKMA RAMADHANI
+# DOUBLY LINKED LIST RIWAYAT STRUK
+# ============================================================
+
+class HikmaReceiptNode:
+
+    def __init__(self, order):
+        self.order = order
+        self.prev = None
+        self.next = None
+
+
+class HikmaReceiptHistory:
+
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    # Menambahkan struk ke riwayat
+    def hikma_tambah_struk(self, order):
+        node_baru = HikmaReceiptNode(order)
+
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            self.tail.next = node_baru
+            node_baru.prev = self.tail
+            self.tail = node_baru
+
+    # Menampilkan riwayat maju
+    def hikma_riwayat_maju(self):
+        print("\n========== RIWAYAT STRUK MAJU ==========")
+        bantu = self.head
+
+        if bantu is None:
+            print("Belum ada riwayat struk.")
+            return
+
+        while bantu is not None:
+            print("Pesanan:", bantu.order.nomor)
+            print("Total : Rp", bantu.order.total)
+            bantu = bantu.next
+
+    # Menampilkan riwayat mundur
+    def hikma_riwayat_mundur(self):
+        print("\n========== RIWAYAT STRUK MUNDUR ==========")
+        bantu = self.tail
+
+        if bantu is None:
+            print("Belum ada riwayat struk.")
+            return
+
+        while bantu is not None:
+            print("Pesanan:", bantu.order.nomor)
+            print("Total : Rp", bantu.order.total)
+            bantu = bantu.prev
+
+    # Mengambil seluruh transaksi untuk laporan
+    def hikma_ambil_transaksi(self):
+        data = []
+        bantu = self.head
+
+        while bantu is not None:
+            data.append(bantu.order)
+            bantu = bantu.next
+
+        return data
+
+
+
+
 
 
 
@@ -650,6 +723,8 @@ def program_utama():
     undo_stack = NazilaUndoStack()
 
     antrean = HikmaPriorityQueue()
+    riwayat = HikmaReceiptHistory()
+
 
     nomor_pesanan = 1
 
@@ -908,6 +983,29 @@ def program_utama():
 
                 print("Total: Rp", order.total)
                 print("Pesanan selesai diproses.")
+
+                # Menyimpan struk lunas ke DLL
+                riwayat.hikma_tambah_struk(order)
+
+        # ==========================================
+        # 8. RIWAYAT STRUK
+        # ==========================================
+
+        elif pilihan == "8":
+
+            print("\n1. Riwayat Maju")
+            print("2. Riwayat Mundur")
+
+            arah = input("Pilih arah: ")
+
+            if arah == "1":
+                riwayat.hikma_riwayat_maju()
+
+            elif arah == "2":
+                riwayat.hikma_riwayat_mundur()
+
+            else:
+                print("Pilihan tidak tersedia.")
 
         
         
