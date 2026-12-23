@@ -1,0 +1,17 @@
+====================================
+       LAPORAN WARKOP WALIKOTA
+====================================
+
+DAFTAR TRANSAKSI OMZET TERBESAR
+
+Nomor Pesanan: 1
+Total Omzet: Rp 60000
+------------------------------------
+Nomor Pesanan: 2
+Total Omzet: Rp 24000
+------------------------------------
+Nomor Pesanan: 3
+Total Omzet: Rp 20000
+------------------------------------
+
+TOTAL OMZET: Rp 104000
