@@ -141,49 +141,49 @@ class NazilaMenuLinkedList:
 
 
 
+# ============================================================
+# MODUL 3A - NAZILA RAHMI
+# STACK MANUAL UNTUK FITUR UNDO ITEM
+# ============================================================
+
+class NazilaStackNode:
+    def __init__(self, item):
+        self.item = item
+        self.next = None
 
 
+class NazilaUndoStack:
 
+    def __init__(self):
+        self.top = None
 
+    # Memasukkan item ke Stack
+    def nazila_push(self, item):
+        node_baru = NazilaStackNode(item)
 
+        node_baru.next = self.top
+        self.top = node_baru
 
+    # Mengeluarkan item paling atas dari Stack
+    def nazila_pop(self):
+        if self.top is None:
+            return None
 
+        item = self.top.item
+        self.top = self.top.next
 
+        return item
 
+    # Melihat item paling atas
+    def nazila_peek(self):
+        if self.top is None:
+            return None
 
+        return self.top.item
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    # Memeriksa Stack kosong
+    def nazila_is_empty(self):
+        return self.top is None
 
 
 
@@ -557,6 +557,13 @@ def program_utama():
     katalog = NazilaMenuLinkedList()
 
 
+
+
+
+
+
+
+
     # Inisialisasi data master menu dari dosen
     katalog.nazila_tambah_menu(
         104, "Kopi Susu Gula Aren", "Minuman", 15000, 10
@@ -576,6 +583,7 @@ def program_utama():
 
     keranjang = []
 
+    
     while True:
 
         print("\n========================================")
@@ -652,6 +660,8 @@ def program_utama():
 
                             keranjang.append(item)
 
+
+
                             print("Item berhasil ditambahkan.")
                             print("Subtotal: Rp", item[4])
 
@@ -659,6 +669,29 @@ def program_utama():
 
                 print("Input harus berupa angka.")
 
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         # ==========================================
         # 4. LIHAT KERANJANG
         # ==========================================
@@ -688,6 +721,184 @@ def program_utama():
                 print("----------------------------")
                 print("TOTAL: Rp", total)
 
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+             # ==========================================
+        # 10. REVERSE LINKED LIST
+        # ==========================================
+
+        elif pilihan == "10":
+
+            katalog.nazila_reverse_list()
+
+            katalog.nazila_tampilkan_menu()
+   
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         # ==========================================
         # 0. KELUAR
         # ==========================================
