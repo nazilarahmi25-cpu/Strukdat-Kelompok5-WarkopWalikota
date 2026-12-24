@@ -487,64 +487,64 @@ class SitiQuickSort:
                 menu.harga
             )
 
+    # Membuat laporan omzet ke file TXT
+    def siti_buat_laporan(self, data):
 
+        self.siti_quick_sort_omzet(
+            data, 0, len(data) - 1
+        )
 
+        total_seluruh = 0
 
+        file = open(
+            "laporan_warkop_walikota.txt",
+            "w"
+        )
 
+        file.write("====================================\n")
+        file.write("       LAPORAN WARKOP WALIKOTA\n")
+        file.write("====================================\n\n")
 
+        file.write("DAFTAR TRANSAKSI OMZET TERBESAR\n\n")
 
+        for order in data:
 
+            file.write(
+                "Nomor Pesanan: "
+                + str(order.nomor)
+                + "\n"
+            )
 
+            file.write(
+                "Total Omzet: Rp "
+                + str(order.total)
+                + "\n"
+            )
 
+            file.write("------------------------------------\n")
 
+            total_seluruh = total_seluruh + order.total
 
+        file.write("\nTOTAL OMZET: Rp " + str(total_seluruh))
 
+        file.close()
 
+        print("\n========== REKAP OMZET ==========")
 
+        for order in data:
 
+            print(
+                "Pesanan",
+                order.nomor,
+                ": Rp",
+                order.total
+            )
 
+        print("----------------------------------")
+        print("TOTAL OMZET: Rp", total_seluruh)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        print("\nLaporan berhasil disimpan ke:")
+        print("laporan_warkop_walikota.txt")
 
 
 
@@ -1143,48 +1143,48 @@ def program_utama():
             katalog.nazila_tampilkan_menu()
    
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        # ==========================================
+        # 11. TUTUP KASIR DAN LAPORAN
+        # ==========================================
+
+        elif pilihan == "11":
+
+            print("\n========== TUTUP KASIR ==========")
+
+            if len(keranjang) > 0:
+
+                print(
+                    "Masih ada item dalam keranjang."
+                )
+
+                print(
+                    "Selesaikan atau batalkan item "
+                    "sebelum menutup kasir."
+                )
+
+            else:
+
+                if antrean.head is not None:
+
+                    print(
+                        "Masih ada pesanan yang belum "
+                        "diproses dapur."
+                    )
+
+                    print(
+                        "Proses seluruh pesanan terlebih "
+                        "dahulu sebelum membuat laporan."
+                    )
+
+                else:
+
+                    transaksi = riwayat.hikma_ambil_transaksi()
+
+                    sorting.siti_buat_laporan(transaksi)
+
+                    print("\nKasir berhasil ditutup.")
+
+                    break
         # ==========================================
         # 0. KELUAR
         # ==========================================
@@ -1207,3 +1207,141 @@ def program_utama():
 if __name__ == "__main__":
 
     program_utama()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
