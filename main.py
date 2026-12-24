@@ -129,16 +129,16 @@ class NazilaMenuLinkedList:
 
         print("Urutan katalog berhasil dibalik.")
 
+    # Mengambil data menu ke list sementara untuk Quick Sort
+    def nazila_ambil_data_menu(self):
+        data = []
+        bantu = self.head
 
+        while bantu is not None:
+            data.append(bantu)
+            bantu = bantu.next
 
-
-
-
-
-
-
-
-
+        return data
 
 
 # ============================================================
@@ -387,20 +387,51 @@ class HikmaReceiptHistory:
 
 
 
+# ============================================================
+# MODUL 4 - SITI RAMADHANI
+# QUICK SORT MANUAL
+# ============================================================
 
+class SitiQuickSort:
 
+    # QUICK SORT BERDASARKAN KODE MENU ASCENDING
+    def siti_quick_sort_menu(self, data, rendah, tinggi):
 
+        if rendah < tinggi:
 
+            posisi = self.siti_partition_menu(
+                data, rendah, tinggi
+            )
 
+            self.siti_quick_sort_menu(
+                data, rendah, posisi - 1
+            )
 
+            self.siti_quick_sort_menu(
+                data, posisi + 1, tinggi
+            )
 
+    # PARTITION MENU
+    def siti_partition_menu(self, data, rendah, tinggi):
 
+        pivot = data[tinggi].kode
+        i = rendah - 1
 
+        for j in range(rendah, tinggi):
 
+            if data[j].kode <= pivot:
 
+                i = i + 1
 
+                sementara = data[i]
+                data[i] = data[j]
+                data[j] = sementara
 
+        sementara = data[i + 1]
+        data[i + 1] = data[tinggi]
+        data[tinggi] = sementara
 
+        return i + 1
 
 
 
@@ -441,51 +472,20 @@ class HikmaReceiptHistory:
 
 
 
+    # Menampilkan menu yang sudah diurutkan
+    def siti_tampilkan_menu_urut(self, data):
 
+        print("\n========== MENU BERDASARKAN KODE ==========")
 
+        for menu in data:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+            print(
+                menu.kode,
+                "-",
+                menu.nama,
+                "- Rp",
+                menu.harga
+            )
 
 
 
@@ -724,7 +724,7 @@ def program_utama():
 
     antrean = HikmaPriorityQueue()
     riwayat = HikmaReceiptHistory()
-
+    sorting = SitiQuickSort()
 
     nomor_pesanan = 1
 
@@ -1008,21 +1008,21 @@ def program_utama():
                 print("Pilihan tidak tersedia.")
 
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        # ==========================================
+        # 9. QUICK SORT MENU ASCENDING
+        # ==========================================
+
+        elif pilihan == "9":
+
+            data_menu = katalog.nazila_ambil_data_menu()
+
+            sorting.siti_quick_sort_menu(
+                data_menu,
+                0,
+                len(data_menu) - 1
+            )
+
+            sorting.siti_tampilkan_menu_urut(data_menu)
         
         
         
@@ -1207,141 +1207,3 @@ def program_utama():
 if __name__ == "__main__":
 
     program_utama()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
