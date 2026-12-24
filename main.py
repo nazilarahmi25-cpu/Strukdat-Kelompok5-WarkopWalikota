@@ -433,44 +433,44 @@ class SitiQuickSort:
 
         return i + 1
 
+    # QUICK SORT OMZET TERBESAR
+    def siti_quick_sort_omzet(self, data, rendah, tinggi):
 
+        if rendah < tinggi:
 
+            posisi = self.siti_partition_omzet(
+                data, rendah, tinggi
+            )
 
+            self.siti_quick_sort_omzet(
+                data, rendah, posisi - 1
+            )
 
+            self.siti_quick_sort_omzet(
+                data, posisi + 1, tinggi
+            )
 
+    # PARTITION OMZET DESCENDING
+    def siti_partition_omzet(self, data, rendah, tinggi):
 
+        pivot = data[tinggi].total
+        i = rendah - 1
 
+        for j in range(rendah, tinggi):
 
+            if data[j].total >= pivot:
 
+                i = i + 1
 
+                sementara = data[i]
+                data[i] = data[j]
+                data[j] = sementara
 
+        sementara = data[i + 1]
+        data[i + 1] = data[tinggi]
+        data[tinggi] = sementara
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        return i + 1
 
     # Menampilkan menu yang sudah diurutkan
     def siti_tampilkan_menu_urut(self, data):
