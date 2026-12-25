@@ -186,12 +186,10 @@ class NazilaUndoStack:
         return self.top is None
 
 
-
-
-
-
-
+# ============================================================
 # MODUL 2 - HIKMA RAMADHANI
+# PRIORITY QUEUE ANTREAN DAPUR
+# ============================================================
 
 class HikmaOrder:
     def __init__(self, nomor, items, total, prioritas):
@@ -358,35 +356,6 @@ class HikmaReceiptHistory:
         return data
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # ============================================================
 # MODUL 4 - SITI RAMADHANI
 # QUICK SORT MANUAL
@@ -545,172 +514,7 @@ class SitiQuickSort:
 
         print("\nLaporan berhasil disimpan ke:")
         print("laporan_warkop_walikota.txt")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        
 # ============================================================
 # PROGRAM UTAMA - INTEGRASI SELURUH MODUL
 # ============================================================
@@ -727,12 +531,6 @@ def program_utama():
     sorting = SitiQuickSort()
 
     nomor_pesanan = 1
-
-
-
-
-
-
 
     # Inisialisasi data master menu dari dosen
     katalog.nazila_tambah_menu(
@@ -862,27 +660,7 @@ def program_utama():
 
                 print("Item berhasil dibatalkan:")
                 print(item[1])
-   
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+
         
         
         # ==========================================
@@ -1023,114 +801,7 @@ def program_utama():
             )
 
             sorting.siti_tampilkan_menu_urut(data_menu)
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+            
         
              # ==========================================
         # 10. REVERSE LINKED LIST
